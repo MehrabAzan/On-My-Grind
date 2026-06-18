@@ -1,6 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import RecipeChoices from "./RecipeChoices";
 import drinksJson from "./drinks.json"
+
+function RefreshIcon() {
+    return (
+        <svg viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+        </svg>
+    );
+}
 
 const BaristaForm = () => {
     const [currentDrink, setCurrentDrink] = useState('');
@@ -26,29 +35,54 @@ const BaristaForm = () => {
         'blended': ['yes', 'turbo', 'no']
     }
 
+    const categories = [
+        { key: 'temperature', title: 'Temperature', correct: correct_temp },
+        { key: 'syrup', title: 'Syrup', correct: correct_syrup },
+        { key: 'milk', title: 'Milk', correct: correct_milk },
+        { key: 'blended', title: 'Blended', correct: correct_blended },
+    ];
+
     const onCheckAnswer = () => {
-        if (trueRecipe.temp != inputs['temperature']){
-            setCheckedTemperature('wrong');
+        if (!ingredients['temperature'].includes(inputs['temperature'])) {
+            alert("For temperature, that isn't even an option!")
+            return
         }
-        else {
+        if (!ingredients['syrup'].includes(inputs['syrup'])) {
+            alert("For syrup, that isn't even an option!")
+            return
+        }
+        if (!ingredients['milk'].includes(inputs['milk'])) {
+            alert("For milk, that isn't even an option!")
+            return
+        }
+        if (!ingredients['blended'].includes(inputs['blended'])) {
+            alert("For blended, that isn't even an option!")
+            return
+        }
+
+        if (trueRecipe.temp != inputs['temperature']) {
+            setCheckedTemperature('wrong');
+        } else {
             setCheckedTemperature("correct");
         }
 
-        if (trueRecipe.temp != inputs['syrup']){
+        if (trueRecipe.syrup != inputs['syrup']) {
             setCheckedSyrup('wrong');
-        }
-        else {
+        } else {
             setCheckedSyrup("correct");
         }
 
-        if (trueRecipe.temp != inputs['blended']){
-            setCheckedBlended('wrong');
+        if (trueRecipe.milk != inputs['milk']) {
+            setCheckedMilk('wrong');
+        } else {
+            setCheckedMilk("correct");
         }
-        else {
+
+        if (trueRecipe.blended != inputs['blended']) {
+            setCheckedBlended('wrong');
+        } else {
             setCheckedBlended("correct");
         }
-
-
     }
 
     const onNewDrink = () => {
@@ -57,7 +91,7 @@ const BaristaForm = () => {
             'milk': '',
             'syrup': '',
             'blended': '' });
-            
+
         getNextDrink();
 
         setCheckedTemperature('');
@@ -72,88 +106,50 @@ const BaristaForm = () => {
         setTrueRecipe(drinksJson.drinks[randomDrinkIndex].ingredients);
     }
 
+    useEffect(() => {
+        getNextDrink();
+    }, []);
+
+    const handleInputChange = (e) => setInputs((prevState) => ({
+        ...prevState,
+        [e.target.name]: e.target.value,
+    }));
+
     return (
-        <div>
-            <h2>Hi, I'd like to order a:</h2>
-            <div className="drink-container">
-                <h2 className="mini-header">{currentDrink}</h2>
+        <div className="barista-form">
+            <p className="order-prompt">Hi, I&apos;d like to order a:</p>
+            <div className="order-bar-row">
+                <div className="order-bar">{currentDrink}</div>
                 <button
-                    className="button newdrink"
+                    type="button"
+                    className="refresh-btn"
                     onClick={onNewDrink}
+                    aria-label="New drink"
                 >
-                    🔄
+                    <RefreshIcon />
                 </button>
             </div>
-            <form className="container">
-                <div className="mini-container">
-                    <h3>Temperature</h3>
-                    <div className={`answer-space ${correct_temp}`}>
-                        {inputs["temperature"]} 
+            <form className="cards-container" onSubmit={(e) => e.preventDefault()}>
+                {categories.map(({ key, title, correct }) => (
+                    <div key={key} className="selection-card">
+                        <h3>{title}</h3>
+                        <div className={`answer-space ${correct}`}>
+                            {inputs[key]}
+                        </div>
+                        <RecipeChoices
+                            handleChange={handleInputChange}
+                            label={key}
+                            choices={ingredients[key]}
+                            currentVal={inputs[key]}
+                        />
                     </div>
-                    <RecipeChoices
-                    handleChange={(e) => setInputs((prevState) => ({
-                        ...prevState,
-                        [e.target.name]: e.target.value,
-                    }))}
-                    label="temperature"
-                    choices={ingredients["temperature"]}
-                    checked={inputs["temperature"]}
-                    />
-                </div>
-                
-                <div className="mini-container">
-                    <h3>Syrup</h3>
-                    <div className={`answer-space ${correct_temp}`}>
-                        {inputs["syrup"]} 
-                    </div>
-                    <RecipeChoices
-                    handleChange={(e) => setInputs((prevState) => ({
-                        ...prevState,
-                        [e.target.name]: e.target.value,
-                    }))}
-                    label="syrup"
-                    choices={ingredients["syrup"]}
-                    checked={inputs["syrup"]}
-                    />
-                </div>
-                
-                <div className="mini-container">
-                    <h3>Milk</h3>
-                    <div className={`answer-space ${correct_temp}`}>
-                        {inputs["milk"]} 
-                    </div>
-                    <RecipeChoices
-                    handleChange={(e) => setInputs((prevState) => ({
-                        ...prevState,
-                        [e.target.name]: e.target.value,
-                    }))}
-                    label="milk"
-                    choices={ingredients["milk"]}
-                    checked={inputs["milk"]}
-                    />
-                </div>
-
-                <div className="mini-container">
-                    <h3>Blended</h3>
-                    <div className={`answer-space ${correct_temp}`}>
-                        {inputs["blended"]} 
-                    </div>
-                    <RecipeChoices
-                    handleChange={(e) => setInputs((prevState) => ({
-                        ...prevState,
-                        [e.target.name]: e.target.value,
-                    }))}
-                    label="blended"
-                    choices={ingredients["blended"]}
-                    checked={inputs["blended"]}
-                    />
-                </div>
+                ))}
             </form>
-            <button className="button submit" onClick={onCheckAnswer}>Check Answer</button>
-            <button className="button submit" onClick={onNewDrink}>New Drink</button>
+            <div className="form-footer">
+                <button type="button" className="check-answer-btn" onClick={onCheckAnswer}>Check Answer</button>
+            </div>
         </div>
     );
-
 };
 
 export default BaristaForm;

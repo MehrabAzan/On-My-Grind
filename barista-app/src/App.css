@@ -1,9 +1,243 @@
-.container {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: flex-start;
-  margin: auto;
-  position: relative;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --tan: #d4b896;
+  --dark-brown: #5c3d2e;
+  --option-bg: #fffdd0;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
-.mini-con
+#root {
+  font-family: 'Poppins', sans-serif;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+body {
+  background-color: white;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  width: 100%;
+}
+
+.logo {
+  width: 72px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.header-text {
+  text-align: left;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #333;
+  line-height: 1.4;
+}
+
+.barista-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.order-prompt {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0 0 1rem;
+  text-align: center;
+}
+
+.order-bar-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+}
+
+.order-bar {
+  flex: 1;
+  background-color: var(--tan);
+  border-radius: 12px;
+  padding: 0.85rem 1.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+}
+
+.refresh-btn {
+  background-color: var(--dark-brown);
+  border: none;
+  border-radius: 10px;
+  width: 52px;
+  min-width: 52px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: opacity 0.15s;
+}
+
+.refresh-btn:hover {
+  opacity: 0.9;
+}
+
+.refresh-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: white;
+  fill: none;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+
+.selection-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  padding: 1.25rem 1rem 1.5rem;
+  flex: 1 1 200px;
+  max-width: 240px;
+  min-width: 180px;
+}
+
+.selection-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.answer-space {
+  background-color: var(--tan);
+  border-radius: 10px;
+  min-height: 28px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.answer-space.wrong {
+  background-color: rgb(219, 93, 93);
+  color: white;
+}
+
+.answer-space.correct {
+  background-color: rgb(191, 116, 191);
+  color: white;
+}
+
+.textbox {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.choice-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.choice-list li {
+  background-color: var(--option-bg);
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.choice-item {
+  margin: 0;
+  background-color: var(--option-bg);
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
+}
+
+.choice-item label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.choice-item input[type="radio"] {
+  accent-color: var(--dark-brown);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.check-answer-btn {
+  background-color: var(--dark-brown);
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: inherit;
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem 3rem;
+  cursor: pointer;
+  min-width: 200px;
+  transition: opacity 0.15s;
+}
+
+.check-answer-btn:hover {
+  opacity: 0.9;
+}
